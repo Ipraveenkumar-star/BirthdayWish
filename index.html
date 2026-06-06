@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BirthdayPortal – Premium Birthday Surprise Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A227;--gold2:#F0C040;--rose:#E8637A;--violet:#7C5CBF;
+  --dark:#0A0812;--dark2:#12101E;--dark3:#1C1930;--card:#201D30;
+  --text:#F5F0FF;--muted:#9D96B8;--border:rgba(255,255,255,0.08);
+  --ff-display:'Playfair Display',serif;--ff-body:'DM Sans',sans-serif;
+}
+body{font-family:var(--ff-body);background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden}
+/* ===== UTILITIES ===== */
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;border:none;cursor:pointer;font-family:var(--ff-body);font-size:15px;font-weight:600;letter-spacing:.3px;transition:all .25s ease}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0A0812}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,162,39,.45)}
+.btn-ghost{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:rgba(255,255,255,.13)}
+.btn-rose{background:linear-gradient(135deg,var(--rose),#C13A55);color:#fff}
+.btn-rose:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(232,99,122,.45)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;background:rgba(201,162,39,.15);color:var(--gold);border:1px solid rgba(201,162,39,.3)}
+input,textarea,select{font-family:var(--ff-body);background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:12px 16px;font-size:14px;outline:none;transition:border .2s}
+input:focus,textarea:focus,select:focus{border-color:rgba(201,162,39,.6)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px;font-weight:500}
+
+/* ===== PARTICLES ===== */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;animation:float-up linear infinite;opacity:0}
+@keyframes float-up{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.7}90%{opacity:.3}100%{transform:translateY(-20px) scale(1);opacity:0}}
+
+/* ===== VIEWS ===== */
+.view{position:relative;z-index:1;min-height:100vh}
+
+/* ===== LANDING ===== */
+#landing{background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(124,92,191,.35),transparent),var(--dark)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:24px 40px;border-bottom:1px solid var(--border)}
+.logo{font-family:var(--ff-display);font-size:24px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:100px 24px 60px;gap:28px}
+.hero-badge{animation:pulse-glow 3s ease infinite}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.4)}50%{box-shadow:0 0 20px 8px rgba(201,162,39,.2)}}
+.hero h1{font-family:var(--ff-display);font-size:clamp(42px,7vw,88px);line-height:1.05;font-weight:900;max-width:900px}
+.hero h1 span{background:linear-gradient(135deg,var(--gold),var(--rose),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:18px;color:var(--muted);max-width:520px;line-height:1.7}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.gift-box{width:140px;height:140px;position:relative;margin:0 auto;cursor:pointer;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.gift-box .box-lid{width:140px;height:32px;border-radius:10px 10px 0 0;background:linear-gradient(135deg,var(--rose),#C13A55);position:absolute;top:0;left:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.gift-box .box-lid::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:-4px;width:20px;height:60px;background:rgba(255,255,255,.35);border-radius:10px}
+.gift-box:hover .box-lid{transform:translateY(-28px) rotate(-5deg)}
+.gift-box .box-body{width:140px;height:108px;border-radius:0 0 14px 14px;background:linear-gradient(135deg,#C13A55,var(--rose));position:absolute;top:32px;left:0}
+.gift-box .box-body::after{content:'';position:absolute;left:50%;transform:translateX(-50%);top:0;width:20px;height:100%;background:rgba(255,255,255,.25);border-radius:0 0 10px 10px}
+.gift-box .ribbon-h{position:absolute;top:32px;left:0;right:0;height:20px;background:rgba(255,255,255,.35)}
+.features{padding:80px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;transition:transform .3s,border-color .3s}
+.feat-card:hover{transform:translateY(-6px);border-color:rgba(201,162,39,.4)}
+.feat-icon{font-size:36px;margin-bottom:16px}
+.feat-card h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.feat-card p{font-size:14px;color:var(--muted);line-height:1.65}
+.how{padding:80px 40px;max-width:900px;margin:0 auto;text-align:center}
+.how h2{font-family:var(--ff-display);font-size:42px;margin-bottom:60px}
+.steps{display:flex;gap:0;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.step{flex:1;min-width:180px;padding:24px;text-align:center;position:relative}
+.step::after{content:'→';position:absolute;right:-12px;top:28px;font-size:24px;color:var(--gold);opacity:.5}
+.step:last-child::after{display:none}
+.step-num{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0A0812;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.step h4{font-size:16px;font-weight:600;margin-bottom:8px}
+.step p{font-size:13px;color:var(--muted)}
+.section-title{font-family:var(--ff-display);font-size:42px;text-align:center;margin-bottom:60px}
+
+/* ===== CREATOR DASHBOARD ===== */
+#creator{background:var(--dark2)}
+.creator-header{padding:28px 40px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.creator-body{max-width:800px;margin:0 auto;padding:48px 24px}
+.creator-body h2{font-family:var(--ff-display);font-size:34px;margin-bottom:8px}
+.creator-body .subtitle{color:var(--muted);font-size:15px;margin-bottom:40px}
+.form-section{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;margin-bottom:24px}
+.form-section h3{font-size:16px;font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-row.full{grid-template-columns:1fr}
+input[type=text],input[type=datetime-local],input[type=url],textarea,select{width:100%}
+textarea{resize:vertical;min-height:100px}
+.photo-upload{border:2px dashed var(--border);border-radius:16px;padding:40px;text-align:center;cursor:pointer;transition:all .25s}
+.photo-upload:hover{border-color:rgba(201,162,39,.5);background:rgba(201,162,39,.04)}
+.photo-upload p{color:var(--muted);font-size:14px;margin-top:8px}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px;margin-top:16px}
+.photo-thumb{border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--dark3);position:relative;cursor:pointer}
+.photo-thumb img{width:100%;height:100%;object-fit:cover}
+.photo-thumb .del{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.7);border:none;color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin-top:8px}
+.theme-opt{border:2px solid var(--border);border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer;font-size:12px;font-weight:500;transition:all .2s}
+.theme-opt.active{border-color:var(--gold);background:rgba(201,162,39,.1);color:var(--gold)}
+.theme-opt .theme-icon{font-size:28px;margin-bottom:6px}
+.reactions-pick{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.reaction-toggle{font-size:24px;cursor:pointer;padding:8px;border-radius:10px;border:2px solid var(--border);background:transparent;transition:all .2s;line-height:1}
+.reaction-toggle.active{border-color:var(--gold);background:rgba(201,162,39,.1)}
+.generate-btn-wrap{text-align:center;padding:40px 0 0}
+
+/* ===== SUCCESS / SHARE PANEL ===== */
+#success{background:var(--dark2)}
+.success-body{max-width:620px;margin:0 auto;padding:80px 24px;text-align:center}
+.success-icon{font-size:80px;margin-bottom:24px;animation:bounce-in .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bounce-in{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.success-body h2{font-family:var(--ff-display);font-size:40px;margin-bottom:12px}
+.success-body p{color:var(--muted);font-size:16px;margin-bottom:40px}
+.link-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:16px;margin-bottom:32px;text-align:left}
+.link-box span{flex:1;font-size:14px;color:var(--gold);word-break:break-all;font-family:monospace}
+.copy-btn{flex-shrink:0;padding:10px 20px;background:var(--gold);color:#0A0812;border:none;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;transition:opacity .2s}
+.copy-btn:hover{opacity:.85}
+.qr-placeholder{width:140px;height:140px;border-radius:16px;background:var(--card);border:1px solid var(--border);margin:0 auto 32px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.share-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.share-btn{display:flex;align-items:center;gap:8px;padding:11px 20px;border-radius:30px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:opacity .2s}
+.share-btn:hover{opacity:.85}
+
+/* ===== BIRTHDAY PORTAL ===== */
+#portal{background:var(--dark);min-height:100vh}
+.portal-welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;gap:24px}
+.portal-welcome .sparkle-ring{width:120px;height:120px;border-radius:50%;border:2px solid rgba(201,162,39,.4);display:flex;align-items:center;justify-content:center;animation:spin-glow 6s linear infinite;font-size:56px}
+@keyframes spin-glow{0%{box-shadow:0 0 0 0 rgba(201,162,39,.5);transform:rotate(0)}50%{box-shadow:0 0 30px 10px rgba(201,162,39,.25)}100%{box-shadow:0 0 0 0 rgba(201,162,39,.5);transform:rotate(360deg)}}
+.portal-welcome h2{font-family:var(--ff-display);font-size:34px}
+.portal-welcome .sub{color:var(--muted);font-size:16px}
+.name-form{display:flex;flex-direction:column;gap:14px;width:100%;max-width:340px}
+.name-form input{text-align:center;font-size:18px;padding:16px}
+.error-msg{color:var(--rose);font-size:13px;text-align:center;animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ===== REVEAL ANIMATION ===== */
+#reveal{background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px}
+.reveal-gift{font-size:100px;animation:burst 1s cubic-bezier(.34,1.56,.64,1) forwards;opacity:0}
+@keyframes burst{0%{transform:scale(0) rotate(-20deg);opacity:0}60%{transform:scale(1.2) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.reveal-text{font-family:var(--ff-display);font-size:42px;opacity:0;transform:translateY(30px);transition:all .8s ease}
+.reveal-text.show{opacity:1;transform:translateY(0)}
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;overflow:hidden}
+.conf{position:absolute;width:10px;height:14px;opacity:0;animation:fall-conf linear forwards}
+@keyframes fall-conf{0%{transform:translateY(-20px) rotate(0) scale(1);opacity:1}100%{transform:translateY(110vh) rotate(720deg) scale(.4);opacity:0}}
+
+/* ===== BIRTHDAY EXPERIENCE ===== */
+#experience{background:var(--dark)}
+.exp-header{padding:32px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.exp-header h1{font-family:var(--ff-display);font-size:28px}
+.exp-body{max-width:900px;margin:0 auto;padding:48px 24px}
+.slideshow{border-radius:24px;overflow:hidden;position:relative;background:var(--card);aspect-ratio:16/9;margin-bottom:32px;border:1px solid var(--border)}
+.slideshow img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.slideshow img.active{opacity:1}
+.slideshow-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px;color:var(--muted)}
+.slide-dots{display:flex;gap:8px;justify-content:center;margin-bottom:32px}
+.slide-dot{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;transition:all .25s}
+.slide-dot.active{width:24px;border-radius:4px;background:var(--gold)}
+.message-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px;margin-bottom:32px;position:relative;overflow:hidden}
+.message-card::before{content:'"';font-family:var(--ff-display);font-size:120px;line-height:1;color:rgba(201,162,39,.08);position:absolute;top:-10px;left:16px;pointer-events:none}
+.message-card p{font-size:18px;line-height:1.8;color:var(--text);font-style:italic;position:relative}
+.message-meta{margin-top:16px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.reactions-bar{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:32px}
+.reactions-bar h3{font-size:14px;color:var(--muted);margin-bottom:16px;font-weight:500}
+.reactions-list{display:flex;gap:12px;flex-wrap:wrap}
+.react-btn{display:flex;align-items:center;gap:6px;padding:10px 18px;border-radius:30px;background:rgba(255,255,255,.05);border:1px solid var(--border);cursor:pointer;font-size:20px;color:var(--text);font-family:var(--ff-body);transition:all .2s}
+.react-btn .count{font-size:13px;font-weight:600;color:var(--muted)}
+.react-btn:hover,.react-btn.reacted{background:rgba(201,162,39,.1);border-color:rgba(201,162,39,.4)}
+.react-btn.reacted .count{color:var(--gold)}
+.reply-section{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:32px}
+.reply-section h3{font-size:16px;font-weight:600;margin-bottom:20px}
+.replies-list{display:flex;flex-direction:column;gap:16px;margin-bottom:20px}
+.reply-item{background:rgba(255,255,255,.04);border-radius:14px;padding:16px;font-size:14px;line-height:1.6}
+.reply-author{font-weight:600;font-size:13px;color:var(--gold);margin-bottom:4px}
+.reply-input-row{display:flex;gap:12px}
+.reply-input-row input{flex:1}
+.expire-note{text-align:center;font-size:13px;color:var(--muted);padding:24px 0 0}
+.expire-note .countdown{font-weight:700;color:var(--rose)}
+
+/* ===== EXPIRED ===== */
+#expired{display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px;background:var(--dark)}
+.expired-inner{max-width:440px}
+.expired-inner .icon{font-size:72px;margin-bottom:24px;filter:grayscale(1);opacity:.5}
+.expired-inner h2{font-family:var(--ff-display);font-size:34px;margin-bottom:12px;color:var(--muted)}
+.expired-inner p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:32px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .nav{padding:18px 20px}.hero{padding:70px 20px 40px}
+  .form-row{grid-template-columns:1fr}.creator-header{padding:18px 20px}
+  .creator-body{padding:28px 16px}.step::after{display:none}
+  .features{padding:60px 20px}.exp-header{padding:20px}
+  .exp-body{padding:28px 16px}
+}
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="landing" class="view">
+  <nav class="nav">
+    <div class="logo">🎂 BirthdayPortal</div>
+    <div style="display:flex;gap:12px">
+      <button class="btn btn-ghost" onclick="goTo('demo-preview')" style="padding:10px 20px;font-size:14px">View Demo</button>
+      <button class="btn btn-primary" onclick="goTo('creator')" style="padding:10px 22px;font-size:14px">Create Surprise ✨</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="tag hero-badge">✨ The most magical birthday platform</div>
+
+    <div class="gift-box" onclick="triggerGiftPop()">
+      <div class="box-lid"></div>
+      <div class="ribbon-h"></div>
+      <div class="box-body"></div>
+    </div>
+
+    <h1>Give someone a <span>birthday surprise</span> they'll never forget</h1>
+    <p>Create a personalized, animated birthday link. Share it. Watch them smile. The magic is in the details.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="goTo('creator')">🎁 Create My Surprise</button>
+      <button class="btn btn-ghost" onclick="launchDemo()">▶ See How It Works</button>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feat-card">
+      <div class="feat-icon">📸</div>
+      <h3>Photo Memories</h3>
+      <p>Upload your favorite photos. They'll play as a cinematic slideshow on the big reveal.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔐</div>
+      <h3>Name Verification</h3>
+      <p>Only the birthday person can unlock it. Their name is the key to the surprise.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎊</div>
+      <h3>Epic Reveal</h3>
+      <p>Confetti, fireworks, and animations make the moment feel truly magical.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💌</div>
+      <h3>Heartfelt Messages</h3>
+      <p>Write a custom birthday message with beautiful typography and animated text.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">⏳</div>
+      <h3>Auto-Expires</h3>
+      <p>Set an expiration date and all content is permanently deleted for privacy.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌍</div>
+      <h3>Easy Sharing</h3>
+      <p>Share via link, QR code, WhatsApp, Instagram, or Telegram in one tap.</p>
+    </div>
+  </div>
+
+  <div class="how">
+    <h2 class="section-title">How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h4>Create</h4><p>Upload photos, write a message, pick a theme</p></div>
+      <div class="step"><div class="step-num">2</div><h4>Share</h4><p>Send the unique link to the birthday person</p></div>
+      <div class="step"><div class="step-num">3</div><h4>Unlock</h4><p>They enter their name to reveal the surprise</p></div>
+      <div class="step"><div class="step-num">4</div><h4>Celebrate</h4><p>Confetti, music, photos and wishes explode</p></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:60px 24px">
+    <button class="btn btn-primary" style="font-size:17px;padding:18px 40px" onclick="goTo('creator')">🎂 Create Your Birthday Surprise</button>
+    <p style="color:var(--muted);font-size:13px;margin-top:16px">Free to create · No account required · Magic guaranteed</p>
+  </div>
+</div>
+
+<!-- ===== CREATOR DASHBOARD ===== -->
+<div id="creator" class="view hidden">
+  <div class="creator-header">
+    <div class="logo">🎂 BirthdayPortal</div>
+    <button class="btn btn-ghost" onclick="goTo('landing')" style="padding:10px 18px;font-size:13px">← Back</button>
+  </div>
+
+  <div class="creator-body">
+    <h2>Create a Birthday Surprise ✨</h2>
+    <p class="subtitle">Fill in the details below. It takes just 2 minutes to make something magical.</p>
+
+    <!-- Birthday Person -->
+    <div class="form-section">
+      <h3>🎂 Birthday Person Details</h3>
+      <div class="form-row">
+        <div>
+          <label>Their Name (used for verification)</label>
+          <input type="text" id="bday-name" placeholder="e.g. Sarah" />
+        </div>
+        <div>
+          <label>From (Your Name)</label>
+          <input type="text" id="from-name" placeholder="e.g. The whole team" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Photos -->
+    <div class="form-section">
+      <h3>📸 Upload Photos</h3>
+      <div class="photo-upload" onclick="document.getElementById('photo-input').click()">
+        <div style="font-size:40px">📷</div>
+        <p>Click to upload photos · Drag & drop supported</p>
+        <p style="font-size:12px;margin-top:4px">JPG, PNG, GIF · Max 5 photos</p>
+      </div>
+      <input type="file" id="photo-input" accept="image/*" multiple style="display:none" onchange="handlePhotos(event)"/>
+      <div class="photo-grid" id="photo-grid"></div>
+    </div>
+
+    <!-- Message -->
+    <div class="form-section">
+      <h3>💌 Birthday Message</h3>
+      <div class="form-row full">
+        <div>
+          <label>Your heartfelt message</label>
+          <textarea id="bday-msg" placeholder="Write a warm birthday message here... Make it personal!"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme -->
+    <div class="form-section">
+      <h3>🎨 Choose a Theme</h3>
+      <div class="themes" id="themes">
+        <div class="theme-opt active" data-theme="gold" onclick="selectTheme(this)"><div class="theme-icon">✨</div>Luxury Gold</div>
+        <div class="theme-opt" data-theme="neon" onclick="selectTheme(this)"><div class="theme-icon">🌈</div>Neon Party</div>
+        <div class="theme-opt" data-theme="minimal" onclick="selectTheme(this)"><div class="theme-icon">🤍</div>Minimal</div>
+        <div class="theme-opt" data-theme="princess" onclick="selectTheme(this)"><div class="theme-icon">👸</div>Princess</div>
+        <div class="theme-opt" data-theme="space" onclick="selectTheme(this)"><div class="theme-icon">🚀</div>Space</div>
+        <div class="theme-opt" data-theme="cute" onclick="selectTheme(this)"><div class="theme-icon">🌸</div>Cute</div>
+      </div>
+    </div>
+
+    <!-- Reactions -->
+    <div class="form-section">
+      <h3>🎉 Allow Reactions</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Birthday person can react with:</p>
+      <div class="reactions-pick" id="reactions-pick">
+        <button class="reaction-toggle active" data-emoji="❤️">❤️</button>
+        <button class="reaction-toggle active" data-emoji="🎉">🎉</button>
+        <button class="reaction-toggle active" data-emoji="🎂">🎂</button>
+        <button class="reaction-toggle active" data-emoji="🥳">🥳</button>
+        <button class="reaction-toggle" data-emoji="😍">😍</button>
+        <button class="reaction-toggle" data-emoji="🙏">🙏</button>
+        <button class="reaction-toggle" data-emoji="💫">💫</button>
+      </div>
+    </div>
+
+    <!-- Expiration -->
+    <div class="form-section">
+      <h3>⏳ Expiration</h3>
+      <div class="form-row">
+        <div>
+          <label>Expires on</label>
+          <input type="datetime-local" id="expires-at" />
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:2px">
+          <p style="font-size:12px;color:var(--muted);line-height:1.6">After this date, all photos, messages and the link are permanently deleted.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="generate-btn-wrap">
+      <button class="btn btn-rose" style="font-size:17px;padding:18px 44px" onclick="generateLink()">🎁 Generate My Surprise Link</button>
+      <p style="color:var(--muted);font-size:13px;margin-top:12px">Your link will be ready in seconds</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUCCESS / SHARE ===== -->
+<div id="success" class="view hidden">
+  <div class="creator-header">
+    <div class="logo">🎂 BirthdayPortal</div>
+    <button class="btn btn-ghost" onclick="goTo('creator')" style="padding:10px 18px;font-size:13px">← Edit</button>
+  </div>
+  <div class="success-body">
+    <div class="success-icon">🎉</div>
+    <h2>Your Surprise is Ready!</h2>
+    <p>Share this link with <strong id="success-name" style="color:var(--gold)">them</strong>. They'll need to enter their name to unlock it.</p>
+    <div class="link-box">
+      <span id="share-link">birthdayportal.app/surprise/ABCD1234</span>
+      <button class="copy-btn" onclick="copyLink()">Copy</button>
+    </div>
+    <div class="qr-placeholder">📱</div>
+    <div class="share-row">
+      <button class="share-btn" style="background:#25D366;color:#fff" onclick="shareWhatsApp()">💬 WhatsApp</button>
+      <button class="share-btn" style="background:#0088cc;color:#fff" onclick="shareTelegram()">✈️ Telegram</button>
+      <button class="share-btn" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff" onclick="shareInstagram()">📷 Instagram</button>
+      <button class="share-btn" style="background:#1877F2;color:#fff" onclick="shareFacebook()">👍 Facebook</button>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:24px">Expires: <span id="expire-display" style="color:var(--rose);font-weight:600"></span></p>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="launchDemo()">👀 Preview Recipient Experience</button>
+  </div>
+</div>
+
+<!-- ===== PORTAL: WELCOME ===== -->
+<div id="portal" class="view hidden">
+  <!-- Step 1: Welcome -->
+  <div id="portal-step1" class="portal-welcome">
+    <div class="sparkle-ring">🎁</div>
+    <h2>Someone has prepared a special surprise for you</h2>
+    <p class="sub">A birthday experience crafted just for you is waiting inside</p>
+    <button class="btn btn-primary" style="font-size:16px;padding:16px 36px" onclick="portalStep(2)">Open My Surprise 🎊</button>
+  </div>
+
+  <!-- Step 2: Name Verification -->
+  <div id="portal-step2" class="portal-welcome hidden">
+    <div style="font-size:60px;margin-bottom:8px">🔐</div>
+    <h2>Who is this surprise for?</h2>
+    <p class="sub">Enter your name to unlock your birthday surprise</p>
+    <div class="name-form">
+      <input type="text" id="portal-name-input" placeholder="Enter your name..." onkeydown="if(event.key==='Enter')verifyName()" />
+      <button class="btn btn-primary" style="justify-content:center;font-size:16px" onclick="verifyName()">Unlock My Surprise ✨</button>
+      <p class="error-msg hidden" id="name-error">❌ That's not quite right. Try again!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REVEAL ===== -->
+<div id="reveal" class="view hidden">
+  <div class="confetti-container" id="confetti-container"></div>
+  <div class="reveal-gift" id="reveal-gift">🎁</div>
+  <h2 class="reveal-text" id="reveal-text"></h2>
+</div>
+
+<!-- ===== BIRTHDAY EXPERIENCE ===== -->
+<div id="experience" class="view hidden">
+  <div class="confetti-container" id="confetti-container2"></div>
+  <div class="exp-header">
+    <h1>🎂 Happy Birthday, <span id="exp-name" style="color:var(--gold)"></span>!</h1>
+    <div class="tag">✨ Made with love</div>
+  </div>
+  <div class="exp-body">
+
+    <!-- Slideshow -->
+    <div class="slideshow" id="slideshow">
+      <div class="slideshow-placeholder">🌟</div>
+    </div>
+    <div class="slide-dots" id="slide-dots"></div>
+
+    <!-- Message -->
+    <div class="message-card">
+      <p id="exp-msg">Wishing you all the joy, happiness, and love that you so beautifully bring to others. Today is your day — make it magical! 🌟</p>
+      <div class="message-meta">
+        <span>💝</span>
+        <span>From <strong id="exp-from" style="color:var(--gold)"></strong></span>
+      </div>
+    </div>
+
+    <!-- Reactions -->
+    <div class="reactions-bar">
+      <h3>React to this surprise</h3>
+      <div class="reactions-list" id="reactions-list"></div>
+    </div>
+
+    <!-- Replies -->
+    <div class="reply-section">
+      <h3>💌 Send a Thank-You Note</h3>
+      <div class="replies-list" id="replies-list"></div>
+      <div class="reply-input-row">
+        <input type="text" id="reply-input" placeholder="Write a reply..." onkeydown="if(event.key==='Enter')sendReply()" />
+        <button class="btn btn-primary" style="padding:12px 20px;font-size:14px" onclick="sendReply()">Send</button>
+      </div>
+    </div>
+
+    <p class="expire-note" id="expire-note">This surprise expires on <span class="countdown" id="exp-countdown"></span></p>
+
+  </div>
+</div>
+
+<!-- ===== EXPIRED ===== -->
+<div id="expired" class="view hidden">
+  <div class="expired-inner">
+    <div class="icon">🕯️</div>
+    <h2>This Birthday Surprise Has Expired</h2>
+    <p>The special moment has passed. All photos, messages, and memories have been permanently deleted to protect everyone's privacy.</p>
+    <button class="btn btn-primary" onclick="goTo('landing')">🎁 Create a New Surprise</button>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+const state = {
+  photos: [],
+  bdayName:'',
+  fromName:'',
+  message:'',
+  theme:'gold',
+  reactions:['❤️','🎉','🎂','🥳'],
+  expiresAt:null,
+  code:'',
+  reactionCounts:{},
+  userReacted:{},
+  replies:[],
+  currentSlide:0
+};
+
+// ===== PARTICLES =====
+function initParticles(){
+  const c=document.getElementById('particles');
+  const colors=['#C9A227','#E8637A','#7C5CBF','#F0C040','#fff'];
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const sz=Math.random()*6+3;
+    p.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*8}s`;
+    c.appendChild(p);
+  }
+}
+
+// ===== NAV =====
+function goTo(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+// ===== GIFT BOX POP =====
+function triggerGiftPop(){
+  miniConfetti(document.querySelector('.gift-box'),15);
+}
+
+// ===== PHOTOS =====
+function handlePhotos(e){
+  const files=Array.from(e.target.files).slice(0,5-state.photos.length);
+  files.forEach(f=>{
+    const r=new FileReader();
+    r.onload=ev=>{
+      state.photos.push(ev.target.result);
+      renderPhotoGrid();
+    };
+    r.readAsDataURL(f);
+  });
+}
+function renderPhotoGrid(){
+  const g=document.getElementById('photo-grid');
+  g.innerHTML=state.photos.map((p,i)=>`
+    <div class="photo-thumb">
+      <img src="${p}" alt="photo"/>
+      <button class="del" onclick="removePhoto(${i})">×</button>
+    </div>`).join('');
+}
+function removePhoto(i){
+  state.photos.splice(i,1);
+  renderPhotoGrid();
+}
+
+// ===== THEME =====
+function selectTheme(el){
+  document.querySelectorAll('.theme-opt').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  state.theme=el.dataset.theme;
+}
+
+// ===== REACTIONS =====
+document.querySelectorAll('.reaction-toggle').forEach(b=>{
+  b.addEventListener('click',()=>{
+    b.classList.toggle('active');
+    const e=b.dataset.emoji;
+    if(state.reactions.includes(e)) state.reactions=state.reactions.filter(r=>r!==e);
+    else state.reactions.push(e);
+  });
+});
+
+// ===== GENERATE =====
+function generateLink(){
+  const name=document.getElementById('bday-name').value.trim();
+  const from=document.getElementById('from-name').value.trim();
+  const msg=document.getElementById('bday-msg').value.trim();
+  const exp=document.getElementById('expires-at').value;
+  if(!name){alert('Please enter the birthday person\'s name!');return}
+  if(!msg){alert('Please write a birthday message!');return}
+  state.bdayName=name;
+  state.fromName=from||'Someone Special';
+  state.message=msg;
+  state.expiresAt=exp?new Date(exp):null;
+  state.code=genCode();
+  document.getElementById('success-name').textContent=name;
+  document.getElementById('share-link').textContent=`birthdayportal.app/surprise/${state.code}`;
+  document.getElementById('expire-display').textContent=exp?new Date(exp).toLocaleString():'No expiration';
+  goTo('success');
+}
+function genCode(){
+  return Math.random().toString(36).substring(2,6).toUpperCase()+Math.random().toString(36).substring(2,6).toUpperCase();
+}
+
+// ===== SHARE =====
+function copyLink(){
+  const txt=`birthdayportal.app/surprise/${state.code}`;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const b=document.querySelector('.copy-btn');
+    b.textContent='Copied!';b.style.background='#3DB96E';
+    setTimeout(()=>{b.textContent='Copy';b.style.background='';},2000);
+  });
+}
+const msg=()=>encodeURIComponent(`🎂 I made a birthday surprise for you! Open it here: birthdayportal.app/surprise/${state.code}`);
+function shareWhatsApp(){window.open(`https://wa.me/?text=${msg()}`)}
+function shareTelegram(){window.open(`https://t.me/share/url?url=birthdayportal.app/surprise/${state.code}&text=${msg()}`)}
+function shareInstagram(){alert('📋 Link copied! Open Instagram and paste it in your story or DM.')}
+function shareFacebook(){window.open(`https://www.facebook.com/sharer/sharer.php?u=birthdayportal.app/surprise/${state.code}`)}
+
+// ===== PORTAL FLOW =====
+function portalStep(n){
+  document.getElementById('portal-step1').classList.add('hidden');
+  document.getElementById('portal-step2').classList.remove('hidden');
+}
+function verifyName(){
+  const input=document.getElementById('portal-name-input').value.trim().toLowerCase();
+  const expected=state.bdayName.toLowerCase();
+  const err=document.getElementById('name-error');
+  if(input===expected||input.length>1&&expected.includes(input)||input.length>1&&input.includes(expected.split(' ')[0].toLowerCase())){
+    err.classList.add('hidden');
+    startReveal();
+  } else {
+    err.classList.remove('hidden');
+    setTimeout(()=>err.classList.add('hidden'),3000);
+  }
+}
+
+// ===== REVEAL =====
+function startReveal(){
+  goTo('reveal');
+  const gift=document.getElementById('reveal-gift');
+  const txt=document.getElementById('reveal-text');
+  gift.style.animation='burst 1s cubic-bezier(.34,1.56,.64,1) forwards';
+  launchConfetti('confetti-container');
+  setTimeout(()=>{
+    gift.textContent='🎊';
+    txt.textContent=`Happy Birthday, ${state.bdayName}! 🎉`;
+    txt.classList.add('show');
+  },600);
+  setTimeout(()=>launchExperience(),3000);
+}
+function launchExperience(){
+  goTo('experience');
+  document.getElementById('exp-name').textContent=state.bdayName;
+  document.getElementById('exp-msg').textContent=state.message||'Wishing you all the joy, happiness, and love in the world today! 🌟';
+  document.getElementById('exp-from').textContent=state.fromName;
+  setupSlideshow();
+  setupReactions();
+  launchConfetti('confetti-container2');
+  if(state.expiresAt){
+    document.getElementById('exp-countdown').textContent=state.expiresAt.toLocaleString();
+  } else {
+    document.getElementById('expire-note').style.display='none';
+  }
+}
+
+// ===== SLIDESHOW =====
+function setupSlideshow(){
+  const ss=document.getElementById('slideshow');
+  const dots=document.getElementById('slide-dots');
+  if(!state.photos.length){
+    ss.innerHTML='<div class="slideshow-placeholder">🎂</div>';
+    return;
+  }
+  ss.innerHTML=state.photos.map((p,i)=>`<img src="${p}" class="${i===0?'active':''}" data-idx="${i}"/>`).join('');
+  dots.innerHTML=state.photos.map((p,i)=>`<div class="slide-dot ${i===0?'active':''}" onclick="goSlide(${i})"></div>`).join('');
+  if(state.photos.length>1){
+    setInterval(()=>{
+      state.currentSlide=(state.currentSlide+1)%state.photos.length;
+      goSlide(state.currentSlide);
+    },4000);
+  }
+}
+function goSlide(i){
+  state.currentSlide=i;
+  document.querySelectorAll('#slideshow img').forEach((img,idx)=>{
+    img.classList.toggle('active',idx===i);
+  });
+  document.querySelectorAll('.slide-dot').forEach((d,idx)=>{
+    d.classList.toggle('active',idx===i);
+  });
+}
+
+// ===== REACTIONS =====
+function setupReactions(){
+  const list=document.getElementById('reactions-list');
+  const emojis=state.reactions.length?state.reactions:['❤️','🎉','🎂','🥳'];
+  emojis.forEach(e=>{
+    state.reactionCounts[e]=state.reactionCounts[e]||Math.floor(Math.random()*8)+1;
+    const b=document.createElement('button');
+    b.className='react-btn';
+    b.innerHTML=`${e}<span class="count">${state.reactionCounts[e]}</span>`;
+    b.onclick=()=>{
+      if(state.userReacted[e]){
+        state.reactionCounts[e]--;
+        state.userReacted[e]=false;
+        b.classList.remove('reacted');
+      } else {
+        state.reactionCounts[e]++;
+        state.userReacted[e]=true;
+        b.classList.add('reacted');
+        miniConfetti(b,8);
+      }
+      b.querySelector('.count').textContent=state.reactionCounts[e];
+    };
+    list.appendChild(b);
+  });
+}
+
+// ===== REPLIES =====
+function sendReply(){
+  const input=document.getElementById('reply-input');
+  const txt=input.value.trim();
+  if(!txt)return;
+  state.replies.push({author:state.bdayName||'Birthday Person',text:txt});
+  renderReplies();
+  input.value='';
+}
+function renderReplies(){
+  const list=document.getElementById('replies-list');
+  list.innerHTML=state.replies.map(r=>`
+    <div class="reply-item">
+      <div class="reply-author">💛 ${r.author}</div>
+      ${r.text}
+    </div>`).join('');
+}
+
+// ===== CONFETTI =====
+function launchConfetti(containerId){
+  const c=document.getElementById(containerId);
+  if(!c)return;
+  const colors=['#C9A227','#E8637A','#7C5CBF','#3DB96E','#F0C040','#fff','#FF6B6B'];
+  const shapes=['▲','●','■','★','♦'];
+  for(let i=0;i<90;i++){
+    const el=document.createElement('div');
+    el.className='conf';
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    const shape=shapes[Math.floor(Math.random()*shapes.length)];
+    el.style.cssText=`
+      left:${Math.random()*100}%;
+      top:${-20}px;
+      color:${color};
+      font-size:${Math.random()*12+8}px;
+      animation-duration:${Math.random()*2+2}s;
+      animation-delay:${Math.random()*1.5}s;
+      animation-name:fall-conf;
+    `;
+    el.textContent=shape;
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},5000);
+}
+function miniConfetti(target,count){
+  const rect=target.getBoundingClientRect();
+  const colors=['#C9A227','#E8637A','#7C5CBF','#F0C040'];
+  for(let i=0;i<count;i++){
+    const el=document.createElement('div');
+    el.style.cssText=`
+      position:fixed;
+      left:${rect.left+rect.width/2}px;
+      top:${rect.top}px;
+      width:8px;height:8px;
+      border-radius:50%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      pointer-events:none;
+      z-index:9999;
+      transition:all .8s cubic-bezier(.22,.61,.36,1);
+      opacity:1;
+    `;
+    document.body.appendChild(el);
+    requestAnimationFrame(()=>{
+      el.style.transform=`translate(${(Math.random()-0.5)*120}px, ${-80-Math.random()*60}px) scale(0)`;
+      el.style.opacity='0';
+    });
+    setTimeout(()=>el.remove(),900);
+  }
+}
+
+// ===== DEMO =====
+function launchDemo(){
+  state.bdayName='Alex';
+  state.fromName='Your Best Friends';
+  state.message='Happy Birthday, Alex! 🎉 You bring so much sunshine into our lives. Today is all about YOU — celebrate yourself, because you deserve every bit of joy and happiness the world has to offer. We love you to the moon and back! 🌙✨';
+  state.reactions=['❤️','🎉','🎂','🥳','😍'];
+  state.photos=[];
+  goTo('portal');
+}
+
+// ===== DEFAULT EXPIRY =====
+function setDefaultExpiry(){
+  const d=new Date();
+  d.setDate(d.getDate()+7);
+  const local=d.toISOString().slice(0,16);
+  document.getElementById('expires-at').value=local;
+}
+
+// ===== INIT =====
+initParticles();
+setDefaultExpiry();
+</script>
+</body>
+</html>
